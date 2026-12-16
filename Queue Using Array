@@ -1,0 +1,117 @@
+#include <iostream>
+using namespace std;
+#define SIZE 5
+
+int arr[SIZE];
+int front = -1;
+int rear = -1;
+
+// Enqueue: Insert element
+void enqueue(int value) {
+
+    if (isFull()) {
+        cout << "Queue is Full!\n";
+    }
+    else {
+
+        if (front == -1) {
+            front = 0;
+        }
+
+        rear++;
+        arr[rear] = value;
+        cout << value << " inserted successfully!\n";
+    }
+}
+
+// Dequeue: Delete element
+void dequeue() {
+    if (isEmpty()) {
+        cout << "Queue is Empty!\n";
+    }
+    else {
+        cout << arr[front] << " deleted!\n";
+        front++;
+        if (front > rear) {
+            front = rear = -1;
+        }
+    }
+}
+
+// Check Full
+bool isFull() {
+    return rear == SIZE - 1;
+}
+
+// Check Empty
+bool isEmpty() {
+    return front == -1;
+}
+
+// Print Queue
+void print() {
+    if (isEmpty()) {
+        cout << "Queue is Empty!\n";
+    }
+    else {
+        cout << "Queue Elements: ";
+        for (int i = front; i <= rear; i++) {
+            cout << arr[i] << " ";
+        }
+        cout << endl;
+    }
+}
+
+// Main Function
+int main() {
+    int choice, value;
+    do {
+        cout << "\n===== QUEUE USING ARRAY =====\n";
+        cout << "1. Enqueue\n";
+        cout << "2. Dequeue\n";
+        cout << "3. Is Full\n";
+        cout << "4. Is Empty\n";
+        cout << "5. Print Queue\n";
+        cout << "6. Exit\n";
+        cout << "Enter Choice: ";
+        cin >> choice;
+        switch (choice) {
+
+            case 1:
+                cout << "Enter Value: ";
+                cin >> value;
+                enqueue(value);
+                break;
+            case 2:
+                dequeue();
+                break;
+
+            case 3:
+                if (isFull())
+                    cout << "Queue is Full!\n";
+                else
+                    cout << "Queue is Not Full!\n";
+                break;
+
+            case 4:
+                if (isEmpty())
+                    cout << "Queue is Empty!\n";
+                else
+                    cout << "Queue is Not Empty!\n";
+                break;
+
+            case 5:
+                print();
+                break;
+
+            case 6:
+                cout << "Program Exited!\n";
+                break;
+
+            default:
+                cout << "Invalid Choice!\n";
+        }
+
+    } while (choice != 6);
+    return 0;
+}
